@@ -2,9 +2,9 @@ name: tests
 
 on:
   push:
-    branches: [ master, 'release/0.3' ]
+    branches: [ main, 'release/0.3' ]
   pull_request:
-    branches: [ master, 'release/0.3' ]
+    branches: [ main, 'release/0.3' ]
 
 env:
   CARGO_TERM_COLOR: always
