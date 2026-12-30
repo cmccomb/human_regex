@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.2
+
+- Fix regex compilation for the spacing mark and decimal digit categories and
+  the Canadian Aboriginal, Gurmukhi, and Hiragana scripts. The fixes apply to
+  matching and negated matching and preserve the existing public variant names.
+- Document that the regex engine rejects the surrogate category for UTF-8 strings.
+
 ## 0.3.1
 
 ### Fixes
