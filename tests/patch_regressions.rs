@@ -4,6 +4,52 @@ fn anchored<T>(pattern: hr::HumanRegex<T>) -> regex::Regex {
     (hr::beginning_of_text() + pattern + hr::end_of_text()).to_regex()
 }
 
+fn check_unicode_class<T>(positive: hr::HumanRegex<T>, negative: hr::HumanRegex<T>, member: &str) {
+    let positive = anchored(positive);
+    let negative = anchored(negative);
+    assert!(positive.is_match(member));
+    assert!(!positive.is_match("A"));
+    assert!(!negative.is_match(member));
+    assert!(negative.is_match("A"));
+}
+
+#[test]
+fn spacing_marks_and_decimal_digits_use_valid_unicode_categories() {
+    use hr::UnicodeCategory::{DecimalDigitNumber, SpaceCombiningMark};
+
+    check_unicode_class(
+        hr::unicode_category(SpaceCombiningMark),
+        hr::non_unicode_category(SpaceCombiningMark),
+        "\u{093e}", // Devanagari vowel sign AA
+    );
+    check_unicode_class(
+        hr::unicode_category(DecimalDigitNumber),
+        hr::non_unicode_category(DecimalDigitNumber),
+        "٣",
+    );
+}
+
+#[test]
+fn legacy_script_variants_use_valid_unicode_script_names() {
+    use hr::UnicodeScript::{CandianAboriginal, Gurkmukhi, Hirigana};
+
+    check_unicode_class(
+        hr::unicode_script(CandianAboriginal),
+        hr::non_unicode_script(CandianAboriginal),
+        "ᐃ",
+    );
+    check_unicode_class(
+        hr::unicode_script(Gurkmukhi),
+        hr::non_unicode_script(Gurkmukhi),
+        "ਪ",
+    );
+    check_unicode_class(
+        hr::unicode_script(Hirigana),
+        hr::non_unicode_script(Hirigana),
+        "あ",
+    );
+}
+
 fn check_range(start: char, end: char, samples: &[char]) {
     let within = anchored(hr::within_range(start..=end));
     let without = anchored(hr::without_range(start..=end));
