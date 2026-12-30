@@ -121,6 +121,7 @@ pub enum UnicodeCategory {
     OtherLetter,
     Mark,
     NonSpacingMark,
+    /// Unicode spacing marks (general category `Mc`).
     SpaceCombiningMark,
     EnclosingMark,
     Separator,
@@ -133,6 +134,7 @@ pub enum UnicodeCategory {
     ModifierSymbol,
     OtherSymbol,
     Number,
+    /// Unicode decimal digits (general category `Nd`).
     DecimalDigitNumber,
     LetterNumber,
     OtherNumber,
@@ -148,6 +150,8 @@ pub enum UnicodeCategory {
     Control,
     Format,
     PrivateUse,
+    /// UTF-16 surrogate code points. Rust strings exclude surrogates, so the
+    /// regex engine rejects this category in both Unicode category helpers.
     Surrogate,
     Unassigned,
 }
@@ -172,7 +176,7 @@ pub fn unicode_category(category: UnicodeCategory) -> HumanRegex {
         UnicodeCategory::OtherLetter => r"\p{Other_Letter}".to_string(),
         UnicodeCategory::Mark => r"\p{Mark}".to_string(),
         UnicodeCategory::NonSpacingMark => r"\p{NonSpacing_Mark}".to_string(),
-        UnicodeCategory::SpaceCombiningMark => r"\p{SpaceCombining_Mark}".to_string(),
+        UnicodeCategory::SpaceCombiningMark => r"\p{Spacing_Mark}".to_string(),
         UnicodeCategory::EnclosingMark => r"\p{Enclosing_Mark}".to_string(),
         UnicodeCategory::Separator => r"\p{Separator}".to_string(),
         UnicodeCategory::SpaceSeparator => r"\p{Space_Separator}".to_string(),
@@ -184,7 +188,7 @@ pub fn unicode_category(category: UnicodeCategory) -> HumanRegex {
         UnicodeCategory::ModifierSymbol => r"\p{Modifier_Symbol}".to_string(),
         UnicodeCategory::OtherSymbol => r"\p{Other_Symbol}".to_string(),
         UnicodeCategory::Number => r"\p{Number}".to_string(),
-        UnicodeCategory::DecimalDigitNumber => r"\p{DecimalDigit_Number}".to_string(),
+        UnicodeCategory::DecimalDigitNumber => r"\p{Decimal_Number}".to_string(),
         UnicodeCategory::LetterNumber => r"\p{Letter_Number}".to_string(),
         UnicodeCategory::OtherNumber => r"\p{Other_Number}".to_string(),
         UnicodeCategory::Punctuation => r"\p{Punctuation}".to_string(),
@@ -229,6 +233,7 @@ pub enum UnicodeScript {
     Bopomofo,
     Braille,
     Buhid,
+    /// Canadian Aboriginal script.
     CandianAboriginal,
     Cherokee,
     Cyrillic,
@@ -237,11 +242,13 @@ pub enum UnicodeScript {
     Georgian,
     Greek,
     Gujarati,
+    /// Gurmukhi script.
     Gurkmukhi,
     Han,
     Hangul,
     Hanunoo,
     Hebrew,
+    /// Hiragana script.
     Hirigana,
     Inherited,
     Kannada,
@@ -287,7 +294,7 @@ pub fn unicode_script(category: UnicodeScript) -> HumanRegex {
         UnicodeScript::Bopomofo => r"\p{Bopomofo}".to_string(),
         UnicodeScript::Braille => r"\p{Braille}".to_string(),
         UnicodeScript::Buhid => r"\p{Buhid}".to_string(),
-        UnicodeScript::CandianAboriginal => r"\p{CandianAboriginal}".to_string(),
+        UnicodeScript::CandianAboriginal => r"\p{Canadian_Aboriginal}".to_string(),
         UnicodeScript::Cherokee => r"\p{Cherokee}".to_string(),
         UnicodeScript::Cyrillic => r"\p{Cyrillic}".to_string(),
         UnicodeScript::Devanagari => r"\p{Devanagari}".to_string(),
@@ -295,12 +302,12 @@ pub fn unicode_script(category: UnicodeScript) -> HumanRegex {
         UnicodeScript::Georgian => r"\p{Georgian}".to_string(),
         UnicodeScript::Greek => r"\p{Greek}".to_string(),
         UnicodeScript::Gujarati => r"\p{Gujarati}".to_string(),
-        UnicodeScript::Gurkmukhi => r"\p{Gurkmukhi}".to_string(),
+        UnicodeScript::Gurkmukhi => r"\p{Gurmukhi}".to_string(),
         UnicodeScript::Han => r"\p{Han}".to_string(),
         UnicodeScript::Hangul => r"\p{Hangul}".to_string(),
         UnicodeScript::Hanunoo => r"\p{Hanunoo}".to_string(),
         UnicodeScript::Hebrew => r"\p{Hebrew}".to_string(),
-        UnicodeScript::Hirigana => r"\p{Hirigana}".to_string(),
+        UnicodeScript::Hirigana => r"\p{Hiragana}".to_string(),
         UnicodeScript::Inherited => r"\p{Inherited}".to_string(),
         UnicodeScript::Kannada => r"\p{Kannada}".to_string(),
         UnicodeScript::Katakana => r"\p{Katakana}".to_string(),
