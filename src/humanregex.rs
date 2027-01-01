@@ -33,9 +33,29 @@ pub struct Quantifier;
 pub struct HumanRegex<T = SymbolChain>(pub String, pub std::marker::PhantomData<T>);
 
 impl<T> HumanRegex<T> {
-    /// Convert to a rust Regex
+    /// Compile a known-valid expression into a [`Regex`].
+    ///
+    /// # Panics
+    ///
+    /// Panics if compilation fails. Use [`Self::try_to_regex`] to handle errors.
     pub fn to_regex(&self) -> Regex {
-        Regex::new(&*self.0).unwrap()
+        self.try_to_regex().unwrap()
+    }
+
+    /// Compile an expression that may contain invalid raw fragments.
+    ///
+    /// # Errors
+    ///
+    /// Returns the error from [`Regex::new`] if the expression is invalid or too large.
+    ///
+    /// ```
+    /// let pattern = human_regex::nonescaped_text(r"^item-\d+$");
+    /// let regex = pattern.try_to_regex()?;
+    /// assert!(regex.is_match("item-42"));
+    /// # Ok::<(), regex::Error>(())
+    /// ```
+    pub fn try_to_regex(&self) -> Result<Regex, regex::Error> {
+        Regex::new(&self.0)
     }
 }
 

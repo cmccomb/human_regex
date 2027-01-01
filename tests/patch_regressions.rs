@@ -4,6 +4,12 @@ fn anchored<T>(pattern: hr::HumanRegex<T>) -> regex::Regex {
     (hr::beginning_of_text() + pattern + hr::end_of_text()).to_regex()
 }
 
+#[test]
+fn try_to_regex_returns_a_syntax_error_for_an_unbalanced_parenthesis() {
+    let result = hr::nonescaped_text("(").try_to_regex();
+    assert!(matches!(result, Err(regex::Error::Syntax(_))));
+}
+
 fn check_unicode_class<T>(positive: hr::HumanRegex<T>, negative: hr::HumanRegex<T>, member: &str) {
     let positive = anchored(positive);
     let negative = anchored(negative);
