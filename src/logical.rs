@@ -15,10 +15,23 @@ use std::marker::PhantomData as pd;
 /// assert!(regex_string.to_regex().is_match("gray"));
 /// assert!(!regex_string.to_regex().is_match("graey"));
 /// ```
+/// An empty `options` slice is valid: `or` then returns an expression that matches no
+/// input at all.
+/// ```
+/// use human_regex::logical::or;
+/// let nothing = or::<&str>(&[]);
+/// assert!(!nothing.to_regex().is_match(""));
+/// assert!(!nothing.to_regex().is_match("cat"));
+/// ```
 pub fn or<T>(options: &[T]) -> HumanRegex<SymbolChain>
 where
     T: Into<String> + fmt::Display,
 {
+    if options.is_empty() {
+        // A negated class holding every character matches nothing, so the
+        // expression stays valid for the minimum supported `regex` version.
+        return HumanRegex(String::from("(?:[^\\s\\S])"), pd::<SymbolChain>);
+    }
     let mut regex_string = format!("{}", options[0].to_string());
     for idx in 1..options.len() {
         regex_string = format!("{}|{}", regex_string, options[idx].to_string())

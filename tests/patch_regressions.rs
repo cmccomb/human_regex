@@ -223,3 +223,28 @@ fn logical_composition_preserves_explicit_capture_numbering() {
     assert_eq!(&captures[3], "7");
     assert_eq!(compiled.replace("dog-m7", "$3:$letter:$1"), "7:m:dog");
 }
+
+#[test]
+fn an_empty_alternation_matches_nothing() {
+    let compiled = anchored(hr::or::<&str>(&[]));
+    for input in ["", "cat", "dog", "anything"] {
+        assert!(!compiled.is_match(input), "{input:?}");
+    }
+    assert_eq!(compiled.captures_len(), 1);
+
+    let composed = anchored(hr::text("gr") + hr::or::<&str>(&[]) + hr::text("y"));
+    for input in ["", "grey", "gray", "gry"] {
+        assert!(!composed.is_match(input), "{input:?}");
+    }
+
+    // One or several alternatives keep matching as before.
+    let one = anchored(hr::or(&["cat"]));
+    assert!(one.is_match("cat"));
+    assert!(!one.is_match(""));
+    assert!(!one.is_match("dog"));
+    let many = anchored(hr::or(&["cat", "dog"]));
+    assert!(many.is_match("cat"));
+    assert!(many.is_match("dog"));
+    assert!(!many.is_match(""));
+    assert!(!many.is_match("catdog"));
+}
