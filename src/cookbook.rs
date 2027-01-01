@@ -15,3 +15,7 @@
 //! ```rust
 #![doc = include_str ! ("../examples/mla_citation.rs")]
 //! ```
+//! ## Matching literal labels that contain regex metacharacters
+//! ```rust
+#![doc = include_str ! ("../examples/match_literal_labels.rs")]
+//! ```
