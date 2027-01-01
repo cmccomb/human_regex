@@ -176,6 +176,20 @@ fn escaped_alternatives_match_only_literal_inputs() {
 }
 
 #[test]
+fn empty_alternatives_match_nothing() {
+    let options: [&str; 0] = [];
+    let empty = hr::or(&options).to_regex();
+    assert!(!empty.is_match(""));
+    assert!(!empty.is_match("sample"));
+
+    assert!(hr::or(&["cat"]).to_regex().is_match("cat"));
+    let multiple = hr::or(&["cat", "dog"]).to_regex();
+    assert!(multiple.is_match("cat"));
+    assert!(multiple.is_match("dog"));
+    assert!(!multiple.is_match("bird"));
+}
+
+#[test]
 fn alternation_does_not_accept_colons_or_add_captures() {
     let compiled = anchored(hr::or(&["cat", "dog"]));
     for input in ["cat", "dog"] {

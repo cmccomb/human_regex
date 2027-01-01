@@ -7,6 +7,7 @@ use std::marker::PhantomData as pd;
 ///
 /// Does not create a capture group. Use [`crate::capture`] or [`crate::named_capture`]
 /// to capture the selected alternative explicitly.
+/// An empty slice creates a regex that matches no input.
 /// ```
 /// use human_regex::{text, logical::or};
 /// let regex_string = text("gr") + or(&[text("a"), text("e")]) + text("y");
@@ -19,7 +20,11 @@ pub fn or<T>(options: &[T]) -> HumanRegex<SymbolChain>
 where
     T: Into<String> + fmt::Display,
 {
-    let mut regex_string = format!("{}", options[0].to_string());
+    let mut regex_string = if let Some(first) = options.first() {
+        first.to_string()
+    } else {
+        r"\b\B".to_owned()
+    };
     for idx in 1..options.len() {
         regex_string = format!("{}|{}", regex_string, options[idx].to_string())
     }
